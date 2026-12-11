@@ -17,7 +17,7 @@ const SITE = {
   since: 2006,
 
   // Три фото для коллажа на главном экране (id из WORKS)
-  heroWorks: ["sfx-06", "sfx-04", "sfx-01"],
+  heroWorks: ["sfx-06", "archive-10", "sfx-12"],
 
   // Порядок фотографий в сетке «Все работы»
   workOrder: [
@@ -407,7 +407,7 @@ const WORKS = [
     src: "assets/works/sfx-12.jpg",
     width: 552,
     height: 552,
-    category: "sfx",
+    category: "beauty",
     title: "Бледный образ",
     alt: "Мужчина с бледным гримом и прижатым к губам пальцем",
   },
