@@ -317,19 +317,20 @@
     const list = filteredWorks();
 
     worksGrid.innerHTML = list
-      .map(
-        (work, index) => `<button class="work-card" type="button" data-work="${esc(work.id)}"
-          style="--i:${Math.min(index, 12)}">
+      .map((work, index) => {
+        const cat = categoryLabel(work.category);
+        const label = work.title ? `${cat} — ${work.title}` : cat;
+
+        return `<button class="work-card" type="button" data-work="${esc(work.id)}"
+          aria-label="Открыть фото: ${esc(label)}" style="--i:${Math.min(index, 12)}">
           <img src="${esc(work.src)}" alt="" width="${esc(work.width)}" height="${esc(work.height)}" loading="lazy" decoding="async"${
             work.position ? ` style="object-position:${esc(work.position)}"` : ""
           }>
           <span class="work-meta">
-            <span class="sr-only">Открыть фото: </span>
-            <span class="work-cat">${esc(categoryLabel(work.category))}</span>
-            <span class="work-title">${esc(work.title)}</span>
+            <span class="work-cat">${esc(cat)}</span>
           </span>
-        </button>`
-      )
+        </button>`;
+      })
       .join("");
   }
 
@@ -348,8 +349,8 @@
   const lightbox = $("#lightbox");
   const lbImage = $("#lightboxImage");
   const lbCat = $("#lightboxCat");
-  const lbTitle = $("#lightboxTitle");
   const lbCounter = $("#lightboxCounter");
+  const lbDialog = lightbox ? $(".lightbox-dialog", lightbox) : null;
   const lbPrev = lightbox ? $("[data-lb-prev]", lightbox) : null;
   const lbNext = lightbox ? $("[data-lb-next]", lightbox) : null;
   const lbClose = lightbox ? $(".lightbox-close", lightbox) : null;
@@ -365,8 +366,8 @@
     lbImage.src = item.src;
     lbImage.alt = item.alt || item.title;
     lbCat.textContent = categoryLabel(item.category);
-    lbTitle.textContent = item.title;
     lbCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+    if (lbDialog) lbDialog.setAttribute("aria-label", `Просмотр работы: ${item.title}`);
 
     const single = lbList.length < 2;
     if (lbPrev) lbPrev.disabled = single;
