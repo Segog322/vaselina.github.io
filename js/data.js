@@ -17,7 +17,7 @@ const SITE = {
   since: 2006,
 
   // Три фото для коллажа на главном экране (id из WORKS)
-  heroWorks: ["beauty-01", "sfx-04", "beauty-04"],
+  heroWorks: ["sfx-06", "sfx-04", "sfx-01"],
 
   // Порядок фотографий в сетке «Все работы»
   workOrder: [
