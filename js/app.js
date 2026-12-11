@@ -214,19 +214,16 @@
     let stats = site.stats;
     if (!Array.isArray(stats) || !stats.length) {
       const years = site.since ? Math.max(0, new Date().getFullYear() - site.since) : null;
+      const totalWorks = films.length + projects.length;
 
       stats = [
         {
-          value: films.length,
-          label: plural(films.length, ["фильм", "фильма", "фильмов"]),
+          value: totalWorks,
+          label: plural(totalWorks, ["фильм", "фильма", "фильмов"]),
         },
         {
           value: years != null ? years : "—",
           label: years != null ? plural(years, ["год в кино", "года в кино", "лет в кино"]) : "лет в кино",
-        },
-        {
-          value: projects.length,
-          label: plural(projects.length, ["проект", "проекта", "проектов"]),
         },
       ];
     }
