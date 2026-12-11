@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Васелина Томенко — художник по гриму</title>
+  <meta name="description" content="Васелина Томенко — художник по гриму: спецгрим, исторические образы, причёски и тату-грим для кино и рекламы. Фильмография с 2006 года.">
+  <meta name="theme-color" content="#0a0a0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0d'/%3E%3Ccircle cx='16' cy='13' r='5' fill='none' stroke='%23e2b170' stroke-width='1.5'/%3E%3Cpath d='M9 27c1.5-4 4-6 7-6s5.5 2 7 6' fill='none' stroke='%23e2b170' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("filmography-theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <span class="brand-initials" data-bind="initials" aria-hidden="true">ВТ</span>
+          <img class="brand-photo" id="brandPhoto" src="assets/me/avatar-header.jpg" alt="" width="400" height="400">
+        </span>
+        <span class="brand-name" data-bind="name">Васелина Томенко</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#portfolio" data-spy="portfolio">Портфолио</a>
+        <a href="#films" data-spy="films">Фильмография</a>
+        <a href="#about" data-spy="about">О себе</a>
+        <a href="#contact" data-spy="contact">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-bind="availability">Открыта к новым проектам</span></p>
+          <h1 class="hero-title" id="heroTitle"><span data-bind="name">Васелина Томенко</span></h1>
+          <p class="hero-role" data-bind="role">Художник по гриму · спецгрим · стилист образов</p>
+          <p class="hero-lede" data-bind="tagline">Создаю экранные образы и спецгрим для кино, сериалов и рекламы — от исторических причёсок до ран, ожогов и тату-грима.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">
+              <span>Смотреть портфолио</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#films">Фильмография</a>
+          </div>
+          <ul class="hero-stats" id="heroStats"></ul>
+        </div>
+
+        <div class="hero-collage" id="heroCollage" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio" aria-labelledby="portfolioTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 — Портфолио</p>
+            <h2 class="section-title" id="portfolioTitle">Грим как <em>история</em></h2>
+          </div>
+          <p class="section-note">Спецгрим, исторические и современные образы, причёски и тату-грим. Нажмите на фото, чтобы рассмотреть.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="chips" id="workFilter" role="group" aria-label="Категории работ"></div>
+          <p class="works-note">Это не все работы.</p>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="films" aria-labelledby="filmsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 — Фильмография</p>
+            <h2 class="section-title" id="filmsTitle">Фильмо<em>графия</em></h2>
+          </div>
+          <p class="section-note">Полный список работ с 2006 по 2026 год. Во всех проектах — художник по гриму.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="chips" id="eraFilter" role="group" aria-label="Фильтр по десятилетию"></div>
+          <div class="tools">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>
+              <input id="filmSearch" type="search" placeholder="Название или режиссёр…" aria-label="Поиск по фильмографии" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <p class="result-count" id="filmCount" aria-live="polite"></p>
+
+        <ol class="film-list" id="filmList"></ol>
+
+        <div class="film-empty" id="filmEmpty" hidden>
+          <p class="empty-title">Ничего не найдено</p>
+          <p class="empty-note">Попробуйте другое название или сбросьте фильтры.</p>
+          <button class="btn btn-ghost" id="resetFilmFilters" type="button">Сбросить фильтры</button>
+        </div>
+
+        <div class="projects reveal">
+          <div class="projects-head">
+            <h3>Участие в проектах</h3>
+            <p>Кроме фильмов — телевизионные и другие проекты.</p>
+          </div>
+          <div class="project-grid" id="projectGrid"></div>
+        </div>
+
+        <p class="film-note reveal">Также в портфолио — клипы, реклама и театральные постановки. На площадке работала с Salli Kirkland, Eric Roberts, Natasha Alam и Dolph Lundgren.</p>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-inner">
+        <figure class="about-photo reveal">
+          <img id="aboutPhoto" src="assets/me/vaselina-onsite.jpg" alt="Васелина Томенко на съёмочной площадке" width="938" height="1280" loading="lazy" decoding="async">
+          <figcaption id="aboutPhotoCaption">На площадке</figcaption>
+        </figure>
+        <div class="about-copy reveal">
+          <p class="eyebrow">03 — О себе</p>
+          <h2 class="section-title" id="aboutTitle">О <em>себе</em></h2>
+          <div class="prose" id="aboutText"></div>
+        </div>
+        <aside class="about-facts reveal" id="aboutFacts" aria-label="Факты"></aside>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container reveal">
+        <div class="contact-head">
+          <img class="contact-avatar" id="contactPhoto" src="assets/me/portrait-square.jpg" alt="Васелина Томенко" width="640" height="640" loading="lazy" decoding="async">
+          <div>
+            <p class="eyebrow">04 — Контакты</p>
+            <h2 class="section-title" id="contactTitle">Обсудим <em>проект</em>?</h2>
+          </div>
+        </div>
+        <p class="contact-lede" data-bind="contactNote">Открыта к сотрудничеству: кино, сериалы, реклама и театр.</p>
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="footerYear">2026</span> <span data-bind="name">Васелина Томенко</span>. Все права защищены.</p>
+      <div class="footer-actions">
+        <a href="#portfolio">Портфолио</a>
+        <a href="#top" class="to-top">Наверх <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <button class="lightbox-close" type="button" data-lb-close aria-label="Закрыть просмотр">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" tabindex="-1">
+      <button class="lightbox-nav lightbox-prev" type="button" data-lb-prev aria-label="Предыдущее фото">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" id="lightboxImage" alt="">
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-cat" id="lightboxCat"></span>
+          <span class="lightbox-title" id="lightboxTitle"></span>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" data-lb-next aria-label="Следующее фото">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">Для отображения портфолио и фильмографии включите JavaScript.</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
